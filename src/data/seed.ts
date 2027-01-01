@@ -1,0 +1,303 @@
+import type { StudioState } from "@/types/studio";
+
+export const STATIC_SEED_EPOCH = Date.UTC(2026, 11, 31, 12, 0, 0);
+
+export function createSeedState(referenceMs: number = Date.now()): StudioState {
+  const now = referenceMs;
+  const iso = (hoursAgo: number) => new Date(now - hoursAgo * 3600_000).toISOString();
+  const futureInput = (hoursAhead: number) => {
+    const d = new Date(now + hoursAhead * 3600_000);
+    d.setMinutes(0, 0, 0);
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}T${pad(
+      d.getUTCHours()
+    )}:00`;
+  };
+
+  return {
+    version: 1,
+    ideas: [
+      {
+        id: "seed_idea_1",
+        title: "3 Free Android Apps for Editing Shorts Faster",
+        hook: "You don't need a laptop to cut clean 30-second Shorts — start with these 3 free apps.",
+        angle: "Quick phone-screen demo comparing trim speed, captions, and export settings.",
+        niche: "Mobile Filmmaking",
+        platform: "both",
+        language: "en",
+        format: "listicle",
+        estimatedDuration: 30,
+        cta: "Save this list for your next edit session.",
+        saved: true,
+        createdAt: iso(36),
+        source: "seed",
+      },
+      {
+        id: "seed_idea_2",
+        title: "Sirf Phone Se YouTube Shorts Ka Clean Hook Kaise Likhein",
+        hook: "Agar pehle 2 seconds boring hain to poori video koi nahi dekhta — ye simple formula try karo.",
+        angle: "Weak hook vs strong hook in Roman Urdu with punchy text overlays.",
+        niche: "Tech & AI Tips",
+        platform: "youtube-shorts",
+        language: "roman-ur",
+        format: "comparison",
+        estimatedDuration: 30,
+        cta: "Comment mein 'HOOK' likho agar templates chahiyein.",
+        saved: true,
+        createdAt: iso(28),
+        source: "seed",
+      },
+      {
+        id: "seed_idea_3",
+        title: "روزانہ صرف 20 منٹ میں ہفتے بھر کی اسکرپٹس",
+        hook: "ہر روز نیا آئیڈیا سوچنے کے بجائے اتوار کو صرف 20 منٹ یہ سسٹم استعمال کریں۔",
+        angle: "Urdu RTL script planning workflow aimed at busy solo creators.",
+        niche: "Productivity & Study",
+        platform: "tiktok",
+        language: "ur",
+        format: "tutorial",
+        estimatedDuration: 45,
+        cta: "اس ویڈیو کو محفوظ کر لیں تاکہ ہفتے کے آخر میں یاد رہے۔",
+        saved: false,
+        createdAt: iso(18),
+        source: "seed",
+      },
+    ],
+    projects: [
+      {
+        id: "seed_proj_1",
+        title: "Zero-Budget Android Shorts Workflow",
+        niche: "Mobile Filmmaking",
+        platform: "both",
+        language: "en",
+        status: "storyboarded",
+        durationSeconds: 30,
+        notes: "Sample English starter project stored locally in your browser.",
+        script: {
+          topic: "Zero-Budget Android Shorts Workflow",
+          language: "en",
+          platform: "both",
+          hookStyle: "bold-claim",
+          tone: "energetic",
+          durationSeconds: 30,
+          hook: "You do not need expensive gear to ship clean Shorts — you need a repeatable phone workflow.",
+          beats: [
+            {
+              id: "b1",
+              label: "Hook",
+              timeRange: "0-4s",
+              text: "You do not need expensive gear to ship clean Shorts — you need a repeatable phone workflow.",
+            },
+            {
+              id: "b2",
+              label: "Point 1",
+              timeRange: "4-12s",
+              text: "Step one: lock one idea and write your closing line before filming.",
+            },
+            {
+              id: "b3",
+              label: "Point 2",
+              timeRange: "12-20s",
+              text: "Step two: record 3 short angles in window light and keep sentences crisp.",
+            },
+            {
+              id: "b4",
+              label: "Point 3",
+              timeRange: "20-26s",
+              text: "Step three: center captions so nothing gets covered by app buttons.",
+            },
+            {
+              id: "b5",
+              label: "CTA",
+              timeRange: "26-30s",
+              text: "Save this checklist and follow for daily mobile workflows.",
+            },
+          ],
+          cta: "Save this checklist and follow for daily mobile workflows.",
+          fullNarration:
+            "You do not need expensive gear to ship clean Shorts — you need a repeatable phone workflow.\n\nStep one: lock one idea and write your closing line before filming.\n\nStep two: record 3 short angles in window light and keep sentences crisp.\n\nStep three: center captions so nothing gets covered by app buttons.\n\nSave this checklist and follow for daily mobile workflows.",
+          pacingNote: "Keep vocal energy crisp and place captions in the center safe zone.",
+          variation: 0,
+          updatedAt: iso(20),
+        },
+        scenes: [
+          {
+            id: "sc1",
+            sceneNumber: 1,
+            title: "Hook",
+            durationSeconds: 4,
+            visualPrompt: "Holding Android phone near window light with bold white headline card.",
+            cameraCue: "Tight selfie punch-in",
+            onScreenText: "No expensive gear needed",
+            narration:
+              "You do not need expensive gear to ship clean Shorts — you need a repeatable phone workflow.",
+          },
+          {
+            id: "sc2",
+            sceneNumber: 2,
+            title: "Point 1",
+            durationSeconds: 8,
+            visualPrompt: "Screen recording of writing one-line takeaway in notes app.",
+            cameraCue: "Over-the-shoulder phone capture",
+            onScreenText: "1. Write the ending first",
+            narration: "Step one: lock one idea and write your closing line before filming.",
+          },
+          {
+            id: "sc3",
+            sceneNumber: 3,
+            title: "Point 2",
+            durationSeconds: 8,
+            visualPrompt: "Quick 3-cut montage of talking head, desk B-roll, and tripod setup.",
+            cameraCue: "3 rapid cuts",
+            onScreenText: "2. Three short angles",
+            narration:
+              "Step two: record 3 short angles in window light and keep sentences crisp.",
+          },
+          {
+            id: "sc4",
+            sceneNumber: 4,
+            title: "Point 3 & CTA",
+            durationSeconds: 10,
+            visualPrompt: "Safe-zone overlay graphic showing clean centered captions.",
+            cameraCue: "Medium frame to lens",
+            onScreenText: "3. Safe-zone captions",
+            narration:
+              "Step three: center captions so nothing gets covered by app buttons. Save this checklist!",
+          },
+        ],
+        captions: {
+          language: "en",
+          platform: "both",
+          youtubeTitle: "Zero-Budget Android Shorts Workflow",
+          youtubeDescription:
+            "A clean 3-step Shorts workflow built entirely on a phone.\n\n#Shorts #MobileFilmmaking #CreatorWorkflow",
+          tiktokCaption:
+            "Simple 3-step workflow for mobile creators on zero budget. Save for later! #TikTokTips #CreatorTips #Shorts",
+          pinnedComment: "Do you edit on phone or laptop right now?",
+          srtPreview:
+            "1\n00:00:00,000 --> 00:00:04,000\nYou do not need expensive gear to ship clean Shorts.\n\n2\n00:00:04,000 --> 00:00:12,000\nStep one: lock one idea and write your closing line.",
+          hashtags: {
+            broad: ["#Shorts", "#TikTokTips", "#ShortFormVideo"],
+            niche: ["#MobileFilmmaking", "#ZeroBudget", "#CreatorWorkflow"],
+            regionLanguage: ["#ContentCreator", "#CreatorTips", "#AndroidCreator"],
+          },
+          updatedAt: iso(19),
+        },
+        createdAt: iso(30),
+        updatedAt: iso(19),
+        source: "seed",
+      },
+      {
+        id: "seed_proj_2",
+        title: "Roman Urdu Hook Formula (Before vs After)",
+        niche: "Tech & AI Tips",
+        platform: "youtube-shorts",
+        language: "roman-ur",
+        status: "ready",
+        durationSeconds: 30,
+        notes: "Sample Roman Urdu project ready to test the demo publishing queue.",
+        scenes: [
+          {
+            id: "sc2_1",
+            sceneNumber: 1,
+            title: "Weak Hook Example",
+            durationSeconds: 6,
+            visualPrompt: "Split screen labeled 'Weak' in muted red tone.",
+            cameraCue: "Medium shot",
+            onScreenText: "Weak: Assalam o Alaikum doston...",
+            narration: "Agar aap video aise start karte ho to viewer 2 seconds mein swipe kar deta hai.",
+          },
+          {
+            id: "sc2_2",
+            sceneNumber: 2,
+            title: "Strong Hook Example",
+            durationSeconds: 14,
+            visualPrompt: "Clean teal callout highlighting the promise immediately.",
+            cameraCue: "Punch-in zoom",
+            onScreenText: "Strong: Ye galti views rok rahi hai",
+            narration: "Direct problem aur clear promise se start karo taake log end tak dekhein.",
+          },
+          {
+            id: "sc2_3",
+            sceneNumber: 3,
+            title: "CTA",
+            durationSeconds: 10,
+            visualPrompt: "Simple checklist card on dark background.",
+            cameraCue: "Static eye-level",
+            onScreenText: "Save & test next upload",
+            narration: "Apni agli Short mein ye hook zaroor test karna. Save kar lo!",
+          },
+        ],
+        createdAt: iso(24),
+        updatedAt: iso(10),
+        source: "seed",
+      },
+      {
+        id: "seed_proj_3",
+        title: "موبائل سے ہفتے بھر کا کنٹینٹ پلان",
+        niche: "Productivity & Study",
+        platform: "tiktok",
+        language: "ur",
+        status: "idea",
+        durationSeconds: 45,
+        notes: "Sample Urdu RTL project — open Script Generator to expand.",
+        scenes: [],
+        createdAt: iso(14),
+        updatedAt: iso(14),
+        source: "seed",
+      },
+    ],
+    queue: [
+      {
+        id: "seed_q_1",
+        projectId: "seed_proj_2",
+        projectTitle: "Roman Urdu Hook Formula (Before vs After)",
+        platform: "youtube-shorts",
+        language: "roman-ur",
+        scheduledFor: futureInput(18),
+        privacy: "private",
+        status: "scheduled-demo",
+        notes: "Demo schedule slot — no real YouTube upload will run.",
+        createdAt: iso(8),
+      },
+      {
+        id: "seed_q_2",
+        projectId: "seed_proj_1",
+        projectTitle: "Zero-Budget Android Shorts Workflow",
+        platform: "tiktok",
+        language: "en",
+        scheduledFor: futureInput(42),
+        privacy: "unlisted",
+        status: "draft",
+        notes: "Pending final audio check before manual upload.",
+        createdAt: iso(5),
+      },
+    ],
+    integrations: {
+      youtube: {
+        demoModePreview: true,
+        channelName: "Zain AI Studio (Not Connected)",
+        handle: "@yourhandle",
+        defaultPrivacy: "private",
+        defaultCategory: "Science & Technology",
+        notes: "Requires Google Cloud OAuth 2.0 + YouTube Data API v3 in a future backend milestone.",
+      },
+      tiktok: {
+        demoModePreview: true,
+        channelName: "Zain Studio TikTok (Not Connected)",
+        handle: "@yourhandle",
+        defaultPrivacy: "private",
+        defaultCategory: "Education",
+        notes: "Requires TikTok Content Posting API app approval and server-side token exchange.",
+      },
+    },
+    preferences: {
+      defaultLanguage: "roman-ur",
+      defaultPlatform: "both",
+      defaultNiche: "Tech & AI Tips",
+      defaultDuration: 30,
+      creatorName: "Zain",
+    },
+    lastSavedAt: new Date(now).toISOString(),
+  };
+}

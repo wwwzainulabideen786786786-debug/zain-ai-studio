@@ -1,26 +1,105 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --studio-bg: #080b0f;
+  --studio-surface: #10151c;
+  --studio-surface-elevated: #151c25;
+  --studio-surface-hover: #1a232f;
+  --studio-border: rgba(255, 255, 255, 0.08);
+  --studio-border-strong: rgba(255, 255, 255, 0.14);
+  --studio-text: #f3f5f8;
+  --studio-text-muted: #94a3b8;
+  --studio-text-subtle: #64748b;
+  --studio-accent: #14b8a6;
+  --studio-accent-hover: #2dd4bf;
+  --studio-amber: #f59e0b;
+  --studio-danger: #f43f5e;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--studio-bg);
+  --color-foreground: var(--studio-text);
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), system-ui, sans-serif;
+  --font-urdu: var(--font-urdu), "Noto Sans Arabic", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background-color: var(--studio-bg);
+  color: var(--studio-text);
+  color-scheme: dark;
+  overflow-x: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-space-grotesk), var(--font-inter), system-ui, sans-serif;
+}
+
+.font-urdu {
+  font-family: var(--font-urdu), "Noto Sans Arabic", system-ui, sans-serif;
+  line-height: 1.95;
+}
+
+/* Tactile dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.36);
+}
+
+/* Subtle studio surface elevation */
+.studio-card {
+  background: linear-gradient(180deg, rgba(21, 28, 37, 0.92) 0%, rgba(16, 21, 28, 0.96) 100%);
+  border: 1px solid var(--studio-border);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px -18px rgba(0, 0, 0, 0.8);
+}
+
+.studio-input {
+  background-color: rgba(8, 11, 15, 0.72);
+  border: 1px solid var(--studio-border-strong);
+  color: var(--studio-text);
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.studio-input:focus {
+  outline: none;
+  border-color: var(--studio-accent);
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.16);
+  background-color: rgba(10, 14, 19, 0.9);
+}
+
+.studio-input::placeholder {
+  color: var(--studio-text-subtle);
+}
+
+/* Respect mobile safe area insets */
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
